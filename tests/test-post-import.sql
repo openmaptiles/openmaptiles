@@ -264,6 +264,18 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected zoo for zoo=enclosure, got ' || poi_class('enclosure', 'zoo'));
   END IF;
 
+  -- verify that banks with an address are imported as bank POIs
+  SELECT COUNT(*) INTO cnt FROM osm_poi_point
+    WHERE subclass = 'bank'
+      AND mapping_key = 'amenity'
+      AND tags->'name' = 'OpenMapTiles Bank';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'osm_poi_point bank expected 1, got ' || cnt);
+  END IF;
+  IF poi_class('bank', 'amenity') <> 'bank' THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected bank for amenity=bank');
+  END IF;
+
   -- Test 700
   SELECT COUNT(*) INTO cnt FROM osm_all_buildings WHERE hide_3d;
   IF cnt <> 1 THEN
