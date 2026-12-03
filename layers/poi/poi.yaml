@@ -106,6 +106,8 @@ layer:
           subclass: ['castle', 'ruins']
         atm:
           subclass: ['atm']
+        bank:
+          subclass: ['bank']
         fuel:
           subclass: ['fuel', 'charging_station']
         zoo:
