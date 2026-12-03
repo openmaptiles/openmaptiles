@@ -36,7 +36,8 @@ $$ LANGUAGE SQL IMMUTABLE
 CREATE OR REPLACE FUNCTION service_value(service text) RETURNS text AS
 $$
 SELECT CASE
-           WHEN service IN ('spur', 'yard', 'siding', 'crossover', 'driveway', 'alley', 'parking_aisle') THEN service
+           WHEN service IN ('spur', 'yard', 'siding', 'crossover', 'driveway', 'alley', 'parking_aisle',
+                            'drive-through', 'emergency_access', 'slipway') THEN service
            END;
 $$ LANGUAGE SQL IMMUTABLE
                 STRICT
