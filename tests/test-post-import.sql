@@ -58,6 +58,24 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(300, 'import', 'osm_landcover_polygon natural=wood expected 1, got ' || cnt);
   END IF;
 
+  -- Test 700
+  SELECT COUNT(*) INTO cnt FROM osm_landuse_polygon WHERE amenity='prison';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(700, 'import', 'osm_landuse_polygon amenity=prison expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM osm_landuse_polygon WHERE landuse='landfill';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(700, 'import', 'osm_landuse_polygon landuse=landfill expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt
+    FROM layer_landuse(ST_Transform(ST_MakeEnvelope(-79.3, 32.9, -78.9, 33.2, 4326), 3857), 14)
+    WHERE class IN ('prison', 'landfill');
+  IF cnt <> 2 THEN
+    INSERT INTO omt_test_failures VALUES(700, 'import', 'layer_landuse z14 prison and landfill expected 2, got ' || cnt);
+  END IF;
+
   -- Test 400
   SELECT COUNT(DISTINCT relation_id) INTO cnt FROM osm_border_linestring WHERE admin_level=8;
   IF cnt <> 1 THEN

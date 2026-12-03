@@ -46,6 +46,8 @@ layer:
       - dam
       - quarry
       - parking
+      - landfill
+      - prison
     subclass:
       description: |
           Original value of the
