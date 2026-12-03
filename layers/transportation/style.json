@@ -6413,6 +6413,286 @@
       "order": 160
     },
     {
+      "id": "Trunk link bridge outline",
+      "type": "line",
+      "metadata": {},
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "==",
+          "ramp",
+          1
+        ],
+        [
+          "in",
+          "class",
+          "trunk"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": {
+          "stops": [
+            [
+              11,
+              "hsl(13, 58%, 55%)"
+            ],
+            [
+              12,
+              "hsl(12, 62%, 48%)"
+            ]
+          ]
+        },
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              11,
+              1.5
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              14,
+              7.8
+            ],
+            [
+              16,
+              12
+            ],
+            [
+              17,
+              13
+            ],
+            [
+              18,
+              16
+            ]
+          ]
+        }
+      },
+      "order": 161
+    },
+    {
+      "id": "Primary link bridge outline",
+      "type": "line",
+      "metadata": {},
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 12,
+      "filter": [
+        "all",
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "==",
+          "ramp",
+          1
+        ],
+        [
+          "in",
+          "class",
+          "primary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 0%)",
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              11,
+              1.5
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              7.8
+            ],
+            [
+              16,
+              12
+            ],
+            [
+              17,
+              13
+            ],
+            [
+              18,
+              16
+            ]
+          ]
+        }
+      },
+      "order": 162
+    },
+    {
+      "id": "Secondary link bridge outline",
+      "type": "line",
+      "metadata": {},
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 12,
+      "filter": [
+        "all",
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "==",
+          "ramp",
+          1
+        ],
+        [
+          "in",
+          "class",
+          "secondary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 0%)",
+        "line-opacity": 1,
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              11,
+              2.6
+            ],
+            [
+              12,
+              3.7
+            ],
+            [
+              13,
+              4.2
+            ],
+            [
+              14,
+              6.4
+            ],
+            [
+              15,
+              8.4
+            ],
+            [
+              16,
+              12
+            ],
+            [
+              17,
+              14
+            ],
+            [
+              18,
+              16.5
+            ]
+          ]
+        }
+      },
+      "order": 163
+    },
+    {
+      "id": "Tertiary link bridge outline",
+      "type": "line",
+      "metadata": {},
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "==",
+          "ramp",
+          1
+        ],
+        [
+          "in",
+          "class",
+          "tertiary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "hsl(15, 6%, 75%)",
+        "line-opacity": 1,
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              11,
+              1.6
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              6.2
+            ],
+            [
+              15,
+              8.2
+            ],
+            [
+              16,
+              12.6
+            ],
+            [
+              17,
+              15.6
+            ],
+            [
+              18,
+              17.6
+            ]
+          ]
+        }
+      },
+      "order": 164
+    },
+    {
       "id": "Service bridge outline",
       "type": "line",
       "metadata": {},
@@ -6454,7 +6734,7 @@
           ]
         }
       },
-      "order": 161
+      "order": 165
     },
     {
       "id": "Link bridge outline",
@@ -6503,7 +6783,7 @@
           ]
         }
       },
-      "order": 162
+      "order": 166
     },
     {
       "id": "Street bridge outline",
@@ -6565,7 +6845,7 @@
           ]
         }
       },
-      "order": 163
+      "order": 167
     },
     {
       "id": "Path bridge second outline",
@@ -6628,7 +6908,7 @@
           ]
         }
       },
-      "order": 164
+      "order": 168
     },
     {
       "id": "Path bridge outline",
@@ -6691,7 +6971,7 @@
           ]
         }
       },
-      "order": 165
+      "order": 169
     },
     {
       "id": "Secondary bridge outline",
@@ -6712,6 +6992,11 @@
           "class",
           "secondary",
           "tertiary"
+        ],
+        [
+          "!=",
+          "ramp",
+          1
         ]
       ],
       "layout": {
@@ -6754,7 +7039,7 @@
           ]
         }
       },
-      "order": 166
+      "order": 170
     },
     {
       "id": "Tertiary bridge outline",
@@ -6774,6 +7059,11 @@
           "class",
           "secondary",
           "tertiary"
+        ],
+        [
+          "!=",
+          "ramp",
+          1
         ]
       ],
       "layout": {
@@ -6796,7 +7086,7 @@
           ]
         }
       },
-      "order": 167
+      "order": 171
     },
     {
       "id": "Trunk bridge outline",
@@ -6816,6 +7106,11 @@
           "in",
           "class",
           "trunk"
+        ],
+        [
+          "!=",
+          "ramp",
+          1
         ]
       ],
       "layout": {
@@ -6864,7 +7159,7 @@
           ]
         }
       },
-      "order": 168
+      "order": 172
     },
     {
       "id": "Primary bridge outline",
@@ -6884,6 +7179,11 @@
           "in",
           "class",
           "primary"
+        ],
+        [
+          "!=",
+          "ramp",
+          1
         ]
       ],
       "layout": {
@@ -6921,7 +7221,7 @@
           ]
         }
       },
-      "order": 169
+      "order": 173
     },
     {
       "id": "Highway bridge outline",
@@ -6971,7 +7271,7 @@
           ]
         }
       },
-      "order": 170
+      "order": 174
     },
     {
       "id": "Cycleway bridge",
@@ -7043,7 +7343,7 @@
           ]
         }
       },
-      "order": 171
+      "order": 175
     },
     {
       "id": "Bridleway bridge",
@@ -7120,7 +7420,7 @@
           ]
         }
       },
-      "order": 172
+      "order": 176
     },
     {
       "id": "Footway bridge",
@@ -7195,7 +7495,7 @@
           ]
         }
       },
-      "order": 173
+      "order": 177
     },
     {
       "id": "Highway link bridge",
@@ -7260,7 +7560,277 @@
           ]
         }
       },
-      "order": 174
+      "order": 178
+    },
+    {
+      "id": "Trunk link bridge",
+      "type": "line",
+      "metadata": {},
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "==",
+          "ramp",
+          1
+        ],
+        [
+          "in",
+          "class",
+          "trunk"
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(14, 89%, 79%)",
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              11,
+              0.9
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              14,
+              6.6
+            ],
+            [
+              16,
+              10.4
+            ],
+            [
+              17,
+              11.4
+            ],
+            [
+              18,
+              14.4
+            ]
+          ]
+        }
+      },
+      "order": 179
+    },
+    {
+      "id": "Primary link bridge",
+      "type": "line",
+      "metadata": {},
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "==",
+          "ramp",
+          1
+        ],
+        [
+          "in",
+          "class",
+          "primary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(34, 94%, 82%)",
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              11,
+              1.5
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              6.6
+            ],
+            [
+              16,
+              10.4
+            ],
+            [
+              17,
+              11.4
+            ],
+            [
+              18,
+              14.4
+            ]
+          ]
+        }
+      },
+      "order": 180
+    },
+    {
+      "id": "Secondary link bridge",
+      "type": "line",
+      "metadata": {},
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 7,
+      "filter": [
+        "all",
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "==",
+          "ramp",
+          1
+        ],
+        [
+          "in",
+          "class",
+          "secondary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(63, 86%, 86%)",
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              11,
+              2
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              3.5
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              15,
+              7
+            ],
+            [
+              16,
+              10
+            ],
+            [
+              17,
+              12
+            ],
+            [
+              18,
+              14.5
+            ]
+          ]
+        }
+      },
+      "order": 181
+    },
+    {
+      "id": "Tertiary link bridge",
+      "type": "line",
+      "metadata": {},
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "==",
+          "ramp",
+          1
+        ],
+        [
+          "in",
+          "class",
+          "tertiary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 100%)",
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              11,
+              1
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              15,
+              7
+            ],
+            [
+              16,
+              11
+            ],
+            [
+              17,
+              14
+            ],
+            [
+              18,
+              16
+            ]
+          ]
+        }
+      },
+      "order": 182
     },
     {
       "id": "Service bridge under construction",
@@ -7309,7 +7879,7 @@
           ]
         }
       },
-      "order": 175
+      "order": 183
     },
     {
       "id": "Service bridge",
@@ -7354,7 +7924,7 @@
           ]
         }
       },
-      "order": 176
+      "order": 184
     },
     {
       "id": "Link bridge",
@@ -7403,7 +7973,7 @@
           ]
         }
       },
-      "order": 177
+      "order": 185
     },
     {
       "id": "Minor bridge under construction",
@@ -7450,7 +8020,7 @@
           7
         ]
       },
-      "order": 178
+      "order": 186
     },
     {
       "id": "Minor bridge under construction dash",
@@ -7500,7 +8070,7 @@
           7
         ]
       },
-      "order": 179
+      "order": 187
     },
     {
       "id": "Minor bridge",
@@ -7545,7 +8115,7 @@
           ]
         }
       },
-      "order": 180
+      "order": 188
     },
     {
       "id": "Tertiary bridge under construction",
@@ -7590,7 +8160,7 @@
           7
         ]
       },
-      "order": 181
+      "order": 189
     },
     {
       "id": "Tertiary bridge under construction dash",
@@ -7636,7 +8206,7 @@
           7
         ]
       },
-      "order": 182
+      "order": 190
     },
     {
       "id": "Tertiary bridge",
@@ -7656,6 +8226,11 @@
           "in",
           "class",
           "tertiary"
+        ],
+        [
+          "!=",
+          "ramp",
+          1
         ]
       ],
       "layout": {
@@ -7702,7 +8277,7 @@
           ]
         }
       },
-      "order": 183
+      "order": 191
     },
     {
       "id": "Secondary bridge under construction",
@@ -7747,7 +8322,7 @@
           7
         ]
       },
-      "order": 184
+      "order": 192
     },
     {
       "id": "Secondary bridge under construction dash",
@@ -7793,7 +8368,7 @@
           7
         ]
       },
-      "order": 185
+      "order": 193
     },
     {
       "id": "Secondary bridge",
@@ -7813,6 +8388,11 @@
           "in",
           "class",
           "secondary"
+        ],
+        [
+          "!=",
+          "ramp",
+          1
         ]
       ],
       "layout": {
@@ -7863,7 +8443,7 @@
           ]
         }
       },
-      "order": 186
+      "order": 194
     },
     {
       "id": "Primary bridge under construction",
@@ -7909,7 +8489,7 @@
           7
         ]
       },
-      "order": 187
+      "order": 195
     },
     {
       "id": "Primary bridge under construction dash",
@@ -7958,7 +8538,7 @@
           7
         ]
       },
-      "order": 188
+      "order": 196
     },
     {
       "id": "Primary bridge",
@@ -7977,6 +8557,11 @@
           "in",
           "class",
           "primary"
+        ],
+        [
+          "!=",
+          "ramp",
+          1
         ]
       ],
       "layout": {
@@ -8023,7 +8608,7 @@
           ]
         }
       },
-      "order": 189
+      "order": 197
     },
     {
       "id": "Trunk bridge under construction",
@@ -8069,7 +8654,7 @@
           7
         ]
       },
-      "order": 190
+      "order": 198
     },
     {
       "id": "Trunk bridge under construction dash",
@@ -8120,7 +8705,7 @@
           7
         ]
       },
-      "order": 191
+      "order": 199
     },
     {
       "id": "Trunk bridge",
@@ -8139,6 +8724,11 @@
           "in",
           "class",
           "trunk"
+        ],
+        [
+          "!=",
+          "ramp",
+          1
         ]
       ],
       "layout": {
@@ -8181,7 +8771,7 @@
           ]
         }
       },
-      "order": 192
+      "order": 200
     },
     {
       "id": "Highway bridge under construction",
@@ -8244,7 +8834,7 @@
           7
         ]
       },
-      "order": 193
+      "order": 201
     },
     {
       "id": "Highway bridge under construction dash",
@@ -8297,7 +8887,7 @@
           7
         ]
       },
-      "order": 194
+      "order": 202
     },
     {
       "id": "Highway bridge",
@@ -8357,7 +8947,7 @@
           ]
         }
       },
-      "order": 195
+      "order": 203
     },
     {
       "id": "Minor rail bridge",
@@ -8402,7 +8992,7 @@
           ]
         }
       },
-      "order": 196
+      "order": 204
     },
     {
       "id": "Minor rail bridge hatching",
@@ -8451,7 +9041,7 @@
           ]
         }
       },
-      "order": 197
+      "order": 205
     },
     {
       "id": "Major rail bridge service",
@@ -8518,7 +9108,7 @@
           ]
         }
       },
-      "order": 198
+      "order": 206
     },
     {
       "id": "Major rail bridge",
@@ -8584,7 +9174,7 @@
           ]
         }
       },
-      "order": 199
+      "order": 207
     },
     {
       "id": "Major rail bridge hatching",
@@ -8633,7 +9223,7 @@
           ]
         }
       },
-      "order": 200
+      "order": 208
     },
     {
       "id": "Cablecar",
@@ -8666,7 +9256,7 @@
           ]
         }
       },
-      "order": 201
+      "order": 209
     },
     {
       "id": "Cablecar dash",
@@ -8703,7 +9293,7 @@
           ]
         }
       },
-      "order": 202
+      "order": 210
     },
     {
       "id": "Oneway path",
@@ -8747,7 +9337,7 @@
       "paint": {
         "icon-opacity": 1
       },
-      "order": 231
+      "order": 239
     },
     {
       "id": "Oneway",
@@ -8797,7 +9387,7 @@
       "paint": {
         "icon-opacity": 1
       },
-      "order": 232
+      "order": 240
     },
     {
       "id": "Oneway opposite",
@@ -8848,7 +9438,7 @@
       "paint": {
         "icon-opacity": 0.5
       },
-      "order": 233
+      "order": 241
     },
     {
       "id": "Ferry line",
@@ -8900,7 +9490,7 @@
           ]
         }
       },
-      "order": 234
+      "order": 242
     }
   ]
 }

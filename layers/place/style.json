@@ -103,7 +103,7 @@
           ]
         }
       },
-      "order": 245
+      "order": 253
     },
     {
       "id": "Village labels",
@@ -164,7 +164,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.8)",
         "text-halo-width": 1.2
       },
-      "order": 251
+      "order": 259
     },
     {
       "id": "Town labels",
@@ -230,7 +230,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.8)",
         "text-halo-width": 1.2
       },
-      "order": 252
+      "order": 260
     },
     {
       "id": "State labels",
@@ -298,7 +298,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.7)",
         "text-halo-width": 0.8
       },
-      "order": 253
+      "order": 261
     },
     {
       "id": "City labels",
@@ -400,7 +400,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.8)",
         "text-halo-width": 1
       },
-      "order": 254
+      "order": 262
     },
     {
       "id": "Capital city labels",
@@ -493,7 +493,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.8)",
         "text-halo-width": 1.2
       },
-      "order": 255
+      "order": 263
     },
     {
       "id": "Country labels",
@@ -602,7 +602,7 @@
         "text-halo-color": "hsla(0, 0%, 100%, 0.8)",
         "text-halo-width": 0.8
       },
-      "order": 256
+      "order": 264
     }
   ]
 }

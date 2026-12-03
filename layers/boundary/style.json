@@ -61,7 +61,7 @@
           ]
         }
       },
-      "order": 203
+      "order": 211
     },
     {
       "id": "Country border",
@@ -109,7 +109,7 @@
           ]
         }
       },
-      "order": 204
+      "order": 212
     },
     {
       "id": "Disputed border",
@@ -161,7 +161,7 @@
           ]
         }
       },
-      "order": 205
+      "order": 213
     }
   ]
 }
