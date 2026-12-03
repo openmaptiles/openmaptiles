@@ -124,9 +124,9 @@ services:
       - .:/tileset
 
   maputnik_editor:
-    image: "maputnik/editor"
+    image: "ghcr.io/maplibre/maputnik:main"
     ports:
-      - "8088:8888"
+      - "8088:8000"
 
   tileserver-gl:
     image: "maptiler/tileserver-gl:latest"
