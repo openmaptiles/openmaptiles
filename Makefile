@@ -539,7 +539,7 @@ start-maputnik: stop-maputnik start-postserve
 	@echo " "
 	@echo "***********************************************************"
 	@echo "* "
-	@echo "* Start maputnik/editor "
+	@echo "* Start Maputnik editor "
 	@echo "*       ---> go to $(OMT_HOST):8088 "
 	@echo "*       ---> set data source / TileJSON URL to $(OMT_HOST):$(PPORT)"
 	@echo "* "
@@ -628,7 +628,7 @@ remove-docker-images:
 	@echo "Deleting all openmaptiles related docker image(s)..."
 	@$(DOCKER_COMPOSE) down
 	@docker images "openmaptiles/*" -q                | $(XARGS) docker rmi -f
-	@docker images "maputnik/editor" -q               | $(XARGS) docker rmi -f
+	@docker images "ghcr.io/maplibre/maputnik" -q     | $(XARGS) docker rmi -f
 	@docker images "maptiler/tileserver-gl" -q        | $(XARGS) docker rmi -f
 
 .PHONY: clean-unnecessary-docker
