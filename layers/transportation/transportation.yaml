@@ -158,6 +158,9 @@ layer:
       - driveway
       - alley
       - parking_aisle
+      - drive-through
+      - emergency_access
+      - slipway
     access:
       description: |
           Access restrictions on this road.  Supported values of the

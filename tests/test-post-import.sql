@@ -122,6 +122,18 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(500, 'import', 'osm_transportation_linestring z11 tertiary count expected >=1, got ' || cnt);
   END IF;
 
+  -- service values kept in the transportation layer (#1774)
+  SELECT COUNT(*) INTO cnt
+    FROM unnest(ARRAY['driveway', 'alley', 'parking_aisle', 'drive-through', 'emergency_access', 'slipway']) AS t(service)
+    WHERE service_value(t.service) IS DISTINCT FROM t.service;
+  IF cnt <> 0 THEN
+    INSERT INTO omt_test_failures VALUES(500, 'import', 'service_value() dropped ' || cnt || ' supported service values');
+  END IF;
+
+  IF service_value('unknown_value') IS NOT NULL THEN
+    INSERT INTO omt_test_failures VALUES(500, 'import', 'service_value() expected NULL for unsupported service values');
+  END IF;
+
   SELECT COUNT(*) INTO cnt FROM osm_transportation_merge_linestring_gen_z11 WHERE highway IN ('service', 'track');
   IF cnt <> 0 THEN
     INSERT INTO omt_test_failures VALUES(500, 'import', 'osm_transportation_linestring z11 minor road count expected 0, got ' || cnt);
