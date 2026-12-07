@@ -290,7 +290,7 @@ ifeq (,$(wildcard build/sql/run_last.sql))
 	$(DOCKER_COMPOSE) run $(DC_OPTS) openmaptiles-tools bash -c \
 		'generate-sql $(TILESET_FILE) --dir ./build/sql \
 		&& generate-sqltomvt $(TILESET_FILE) \
-							 --key --gzip --postgis-ver 3.3.4 \
+							 --key --gzip --postgis-ver 3.7.0 \
 							 --function --fname=getmvt >> ./build/sql/run_last.sql'
 endif
 
