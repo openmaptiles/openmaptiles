@@ -11,8 +11,9 @@ SELECT pp.osm_id,
        pp.ele,
        ne.iso_a2,
        pp.wikipedia
-FROM osm_peak_point pp, ne_10m_admin_0_countries ne
-WHERE ST_Intersects(pp.geometry, ne.geometry)
+FROM osm_peak_point pp
+         LEFT JOIN ne_10m_admin_0_countries ne
+                   ON ST_Intersects(pp.geometry, ne.geometry)
     );
 
 
