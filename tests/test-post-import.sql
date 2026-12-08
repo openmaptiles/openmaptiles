@@ -244,6 +244,11 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected shop for shop=farm');
   END IF;
 
+  -- verify that every zoo=* value is classified as zoo
+  IF poi_class('enclosure', 'zoo') <> 'zoo' THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected zoo for zoo=enclosure, got ' || poi_class('enclosure', 'zoo'));
+  END IF;
+
   -- Test 700
   SELECT COUNT(*) INTO cnt FROM osm_all_buildings WHERE hide_3d;
   IF cnt <> 1 THEN
