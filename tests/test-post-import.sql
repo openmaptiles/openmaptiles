@@ -306,6 +306,15 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected bank for amenity=bank');
   END IF;
 
+  -- verify that fountains are imported as POIs
+  SELECT COUNT(*) INTO cnt FROM osm_poi_point
+    WHERE subclass = 'fountain'
+      AND mapping_key = 'amenity'
+      AND tags->'name' = 'OpenMapTiles Fountain';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'osm_poi_point fountain expected 1, got ' || cnt);
+  END IF;
+
   -- Test 700
   SELECT COUNT(*) INTO cnt FROM osm_all_buildings WHERE hide_3d;
   IF cnt <> 1 THEN
