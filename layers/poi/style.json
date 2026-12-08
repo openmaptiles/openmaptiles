@@ -723,7 +723,8 @@
           "information",
           "cinema",
           "theatre",
-          "fire_station"
+          "fire_station",
+          "bank"
         ],
         [
           "!=",
