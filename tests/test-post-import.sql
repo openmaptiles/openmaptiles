@@ -58,6 +58,28 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(300, 'import', 'osm_landcover_polygon natural=wood expected 1, got ' || cnt);
   END IF;
 
+  SELECT COUNT(*) INTO cnt FROM osm_landcover_polygon WHERE mapping_key='leisure' AND subclass='dog_park';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(300, 'import', 'osm_landcover_polygon leisure=dog_park expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt
+  FROM layer_landcover(ST_MakeEnvelope(-20037508, -20037508, 20037508, 20037508, 3857), 14)
+  WHERE class='grass' AND subclass='dog_park';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(300, 'import', 'layer_landcover grass/dog_park expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM osm_landcover_polygon WHERE mapping_key='leisure' AND subclass='playground';
+  IF cnt <> 0 THEN
+    INSERT INTO omt_test_failures VALUES(300, 'import', 'osm_landcover_polygon leisure=playground expected 0, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM osm_landuse_polygon WHERE leisure='playground';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(300, 'import', 'osm_landuse_polygon leisure=playground expected 1, got ' || cnt);
+  END IF;
+
   -- Test 400
   SELECT COUNT(DISTINCT relation_id) INTO cnt FROM osm_border_linestring WHERE admin_level=8;
   IF cnt <> 1 THEN
@@ -220,6 +242,22 @@ BEGIN
   END IF;
   IF poi_class('farm', 'shop') <> 'shop' THEN
     INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected shop for shop=farm');
+  END IF;
+
+  -- verify that every zoo=* value is classified as zoo
+  IF poi_class('enclosure', 'zoo') <> 'zoo' THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected zoo for zoo=enclosure, got ' || poi_class('enclosure', 'zoo'));
+  END IF;
+
+  -- Test 700
+  SELECT COUNT(*) INTO cnt FROM osm_all_buildings WHERE hide_3d;
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(700, 'import', 'osm_all_buildings hide_3d expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM osm_all_buildings WHERE hide_3d AND height = 31;
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(700, 'import', 'osm_all_buildings hide_3d for a building covered by parts expected 1, got ' || cnt);
   END IF;
 
 END;
