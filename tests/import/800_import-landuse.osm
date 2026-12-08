@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="Manual">
+  <node id="800001" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.00" lon="-79.00" />
+  <node id="800002" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.01" lon="-79.00" />
+  <node id="800003" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.01" lon="-79.01" />
+  <node id="800004" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.00" lon="-79.01" />
+  <node id="800011" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.10" lon="-79.10" />
+  <node id="800012" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.11" lon="-79.10" />
+  <node id="800013" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.11" lon="-79.11" />
+  <node id="800014" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.10" lon="-79.11" />
+  <way id="8000" timestamp="2019-01-01T00:00:00Z" version="1" visible="true">
+    <nd ref="800001" />
+    <nd ref="800002" />
+    <nd ref="800003" />
+    <nd ref="800004" />
+    <nd ref="800001" />
+    <tag k="amenity" v="prison"/>
+    <tag k="name" v="OpenMapTiles Prison"/>
+  </way>
+  <way id="8001" timestamp="2019-01-01T00:00:00Z" version="1" visible="true">
+    <nd ref="800011" />
+    <nd ref="800012" />
+    <nd ref="800013" />
+    <nd ref="800014" />
+    <nd ref="800011" />
+    <tag k="landuse" v="landfill"/>
+  </way>
+</osm>
