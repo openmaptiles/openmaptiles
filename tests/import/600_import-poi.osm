@@ -59,6 +59,10 @@
     <tag k="amenity" v="fountain"/>
     <tag k="name" v="OpenMapTiles Fountain"/>
   </node>
+  <node id="600101" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="34.5" lon="-80.5" />
+  <node id="600102" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="34.6" lon="-80.5" />
+  <node id="600103" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="34.6" lon="-80.6" />
+  <node id="600104" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="34.5" lon="-80.6" />
     <node id="6000012" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="35.9" lon="-80.9">
     <tag k="amenity" v="charging_station"/>
     <tag k="name" v="OpenMapTiles Charging Station"/>
@@ -72,5 +76,14 @@
     <nd ref="600008" />
     <tag k="amenity" v="charging_station"/>
     <tag k="brand" v="OpenMapTiles Charging Station Brand"/>
+  </way>
+  <way id="6101" timestamp="2019-01-01T00:00:00Z" version="1" visible="true">
+    <nd ref="600101" />
+    <nd ref="600102" />
+    <nd ref="600103" />
+    <nd ref="600104" />
+    <nd ref="600101" />
+    <tag k="landuse" v="military"/>
+    <tag k="name" v="OpenMapTiles Military Base"/>
   </way>
 </osm>

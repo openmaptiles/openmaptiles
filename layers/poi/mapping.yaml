@@ -96,6 +96,7 @@ def_poi_mapping_landuse: &poi_mapping_landuse
   - basin
   - brownfield
   - cemetery
+  - military
   - reservoir
   - winter_sports
 
