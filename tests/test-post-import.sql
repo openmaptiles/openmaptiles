@@ -58,6 +58,46 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(300, 'import', 'osm_landcover_polygon natural=wood expected 1, got ' || cnt);
   END IF;
 
+  SELECT COUNT(*) INTO cnt FROM osm_landcover_polygon WHERE mapping_key='leisure' AND subclass='dog_park';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(300, 'import', 'osm_landcover_polygon leisure=dog_park expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt
+  FROM layer_landcover(ST_MakeEnvelope(-20037508, -20037508, 20037508, 20037508, 3857), 14)
+  WHERE class='grass' AND subclass='dog_park';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(300, 'import', 'layer_landcover grass/dog_park expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM osm_landcover_polygon WHERE mapping_key='leisure' AND subclass='playground';
+  IF cnt <> 0 THEN
+    INSERT INTO omt_test_failures VALUES(300, 'import', 'osm_landcover_polygon leisure=playground expected 0, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM osm_landuse_polygon WHERE leisure='playground';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(300, 'import', 'osm_landuse_polygon leisure=playground expected 1, got ' || cnt);
+  END IF;
+
+  -- Test 800
+  SELECT COUNT(*) INTO cnt FROM osm_landuse_polygon WHERE amenity='prison';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'import', 'osm_landuse_polygon amenity=prison expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM osm_landuse_polygon WHERE landuse='landfill';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'import', 'osm_landuse_polygon landuse=landfill expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt
+    FROM layer_landuse(ST_Transform(ST_MakeEnvelope(-79.3, 32.9, -78.9, 33.2, 4326), 3857), 14)
+    WHERE class IN ('prison', 'landfill');
+  IF cnt <> 2 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'import', 'layer_landuse z14 prison and landfill expected 2, got ' || cnt);
+  END IF;
+
   -- Test 400
   SELECT COUNT(DISTINCT relation_id) INTO cnt FROM osm_border_linestring WHERE admin_level=8;
   IF cnt <> 1 THEN
@@ -120,6 +160,18 @@ BEGIN
   SELECT COUNT(*) INTO cnt FROM osm_transportation_merge_linestring_gen_z11 WHERE highway='tertiary';
   IF cnt < 1 THEN
     INSERT INTO omt_test_failures VALUES(500, 'import', 'osm_transportation_linestring z11 tertiary count expected >=1, got ' || cnt);
+  END IF;
+
+  -- service values kept in the transportation layer (#1774)
+  SELECT COUNT(*) INTO cnt
+    FROM unnest(ARRAY['driveway', 'alley', 'parking_aisle', 'drive-through', 'emergency_access', 'slipway']) AS t(service)
+    WHERE service_value(t.service) IS DISTINCT FROM t.service;
+  IF cnt <> 0 THEN
+    INSERT INTO omt_test_failures VALUES(500, 'import', 'service_value() dropped ' || cnt || ' supported service values');
+  END IF;
+
+  IF service_value('unknown_value') IS NOT NULL THEN
+    INSERT INTO omt_test_failures VALUES(500, 'import', 'service_value() expected NULL for unsupported service values');
   END IF;
 
   SELECT COUNT(*) INTO cnt FROM osm_transportation_merge_linestring_gen_z11 WHERE highway IN ('service', 'track');
@@ -232,6 +284,58 @@ BEGIN
   END IF;
   IF poi_class('tea', 'shop') <> 'shop' THEN
     INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected shop for shop=tea');
+  END IF;
+
+  -- verify that boat and seafood shops are imported and classified as shops (#1800)
+  SELECT COUNT(*) INTO cnt FROM osm_poi_point
+    WHERE mapping_key = 'shop'
+      AND (subclass, tags->'name') IN (('boat', 'OpenMapTiles Boat Shop'),
+                                       ('seafood', 'OpenMapTiles Seafood Shop'));
+  IF cnt <> 2 THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'osm_poi_point boat and seafood shops expected 2, got ' || cnt);
+  END IF;
+  IF poi_class('boat', 'shop') <> 'shop' THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected shop for shop=boat');
+  END IF;
+  IF poi_class('seafood', 'shop') <> 'shop' THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected shop for shop=seafood');
+  END IF;
+
+  -- verify that every zoo=* value is classified as zoo
+  IF poi_class('enclosure', 'zoo') <> 'zoo' THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected zoo for zoo=enclosure, got ' || poi_class('enclosure', 'zoo'));
+  END IF;
+
+  -- verify that banks with an address are imported as bank POIs
+  SELECT COUNT(*) INTO cnt FROM osm_poi_point
+    WHERE subclass = 'bank'
+      AND mapping_key = 'amenity'
+      AND tags->'name' = 'OpenMapTiles Bank';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'osm_poi_point bank expected 1, got ' || cnt);
+  END IF;
+  IF poi_class('bank', 'amenity') <> 'bank' THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected bank for amenity=bank');
+  END IF;
+
+  -- verify that fountains are imported as POIs
+  SELECT COUNT(*) INTO cnt FROM osm_poi_point
+    WHERE subclass = 'fountain'
+      AND mapping_key = 'amenity'
+      AND tags->'name' = 'OpenMapTiles Fountain';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'osm_poi_point fountain expected 1, got ' || cnt);
+  END IF;
+
+  -- Test 700
+  SELECT COUNT(*) INTO cnt FROM osm_all_buildings WHERE hide_3d;
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(700, 'import', 'osm_all_buildings hide_3d expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM osm_all_buildings WHERE hide_3d AND height = 31;
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(700, 'import', 'osm_all_buildings hide_3d for a building covered by parts expected 1, got ' || cnt);
   END IF;
 
 END;

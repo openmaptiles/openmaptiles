@@ -414,7 +414,8 @@
           "playground",
           "stile",
           "garden",
-          "gate"
+          "gate",
+          "fountain"
         ]
       ],
       "layout": {
@@ -723,7 +724,8 @@
           "information",
           "cinema",
           "theatre",
-          "fire_station"
+          "fire_station",
+          "bank"
         ],
         [
           "!=",

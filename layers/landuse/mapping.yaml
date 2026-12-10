@@ -81,6 +81,7 @@ tables:
       - cemetery
       - military
       - quarry
+      - landfill
       # zoning
       - residential
       - commercial
@@ -97,6 +98,7 @@ tables:
       - hospital
       - grave_yard
       - parking
+      - prison
       leisure:
       - stadium
       - pitch
