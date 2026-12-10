@@ -315,6 +315,18 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(600, 'import', 'osm_poi_point fountain expected 1, got ' || cnt);
   END IF;
 
+  -- verify that named military areas (landuse=military) are imported as POIs, so the base names can be labelled
+  SELECT COUNT(*) INTO cnt FROM osm_poi_polygon
+    WHERE subclass = 'military'
+      AND mapping_key = 'landuse'
+      AND tags->'name' = 'OpenMapTiles Military Base';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'osm_poi_polygon landuse=military expected 1, got ' || cnt);
+  END IF;
+  IF poi_class('military', 'landuse') <> 'military' THEN
+    INSERT INTO omt_test_failures VALUES(600, 'import', 'poi_class expected military for landuse=military, got ' || poi_class('military', 'landuse'));
+  END IF;
+
   -- Test 700
   SELECT COUNT(*) INTO cnt FROM osm_all_buildings WHERE hide_3d;
   IF cnt <> 1 THEN
