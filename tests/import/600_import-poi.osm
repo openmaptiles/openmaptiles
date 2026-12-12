@@ -59,6 +59,10 @@
     <tag k="amenity" v="fountain"/>
     <tag k="name" v="OpenMapTiles Fountain"/>
   </node>
+  <node id="600017" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="35.97" lon="-80.97">
+    <tag k="shop" v="tea"/>
+    <tag k="name" v="OpenMapTiles Tea Shop"/>
+  </node>
     <node id="6000012" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="35.9" lon="-80.9">
     <tag k="amenity" v="charging_station"/>
     <tag k="name" v="OpenMapTiles Charging Station"/>
