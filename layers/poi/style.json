@@ -177,7 +177,7 @@
           1
         ]
       },
-      "order": 210
+      "order": 218
     },
     {
       "id": "Waste",
@@ -253,7 +253,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 211
+      "order": 219
     },
     {
       "id": "Mortuary",
@@ -325,7 +325,7 @@
         ],
         "text-translate-anchor": "viewport"
       },
-      "order": 212
+      "order": 220
     },
     {
       "id": "Education",
@@ -396,7 +396,7 @@
         ],
         "text-translate-anchor": "viewport"
       },
-      "order": 213
+      "order": 221
     },
     {
       "id": "Outdoor",
@@ -471,7 +471,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 214
+      "order": 222
     },
     {
       "id": "Sport",
@@ -546,7 +546,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 0.2
       },
-      "order": 215
+      "order": 223
     },
     {
       "id": "Ferry",
@@ -624,7 +624,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 216
+      "order": 224
     },
     {
       "id": "Food",
@@ -702,7 +702,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 217
+      "order": 225
     },
     {
       "id": "Public",
@@ -789,7 +789,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 218
+      "order": 226
     },
     {
       "id": "Cultural",
@@ -876,7 +876,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 219
+      "order": 227
     },
     {
       "id": "Attraction",
@@ -942,7 +942,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 220
+      "order": 228
     },
     {
       "id": "Transport",
@@ -1063,7 +1063,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 221
+      "order": 229
     },
     {
       "id": "Health",
@@ -1213,7 +1213,7 @@
           1
         ]
       },
-      "order": 222
+      "order": 230
     },
     {
       "id": "Campsite",
@@ -1286,7 +1286,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 223
+      "order": 231
     },
     {
       "id": "Accommodation",
@@ -1360,7 +1360,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 224
+      "order": 232
     },
     {
       "id": "Place of worship",
@@ -1431,7 +1431,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 225
+      "order": 233
     },
     {
       "id": "Bus stop",
@@ -1511,7 +1511,7 @@
         ],
         "text-translate-anchor": "viewport"
       },
-      "order": 226
+      "order": 234
     },
     {
       "id": "Bus station",
@@ -1588,7 +1588,7 @@
         ],
         "text-translate-anchor": "viewport"
       },
-      "order": 227
+      "order": 235
     },
     {
       "id": "Harbor",
@@ -1656,7 +1656,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 0.3
       },
-      "order": 228
+      "order": 236
     },
     {
       "id": "Mall",
@@ -1733,7 +1733,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 229
+      "order": 237
     },
     {
       "id": "Train",
@@ -1805,7 +1805,7 @@
         ],
         "text-translate-anchor": "viewport"
       },
-      "order": 230
+      "order": 238
     },
     {
       "id": "Local park",
@@ -1883,7 +1883,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 246
+      "order": 254
     },
     {
       "id": "Zoo",
@@ -1961,7 +1961,7 @@
         "text-halo-color": "hsl(0, 0%, 100%)",
         "text-halo-width": 1
       },
-      "order": 248
+      "order": 256
     }
   ]
 }
