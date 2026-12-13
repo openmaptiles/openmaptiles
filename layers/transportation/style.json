@@ -94,7 +94,8 @@
         [
           "in",
           "class",
-          "service"
+          "service",
+          "busway"
         ]
       ],
       "layout": {
@@ -1153,7 +1154,8 @@
         [
           "in",
           "class",
-          "service"
+          "service",
+          "busway"
         ]
       ],
       "layout": {
@@ -2452,7 +2454,8 @@
         [
           "in",
           "class",
-          "service"
+          "service",
+          "busway"
         ]
       ],
       "layout": {
@@ -4547,7 +4550,8 @@
         [
           "in",
           "class",
-          "service"
+          "service",
+          "busway"
         ]
       ],
       "layout": {
@@ -6428,7 +6432,8 @@
         [
           "in",
           "class",
-          "service"
+          "service",
+          "busway"
         ]
       ],
       "layout": {
@@ -7327,7 +7332,8 @@
         [
           "in",
           "class",
-          "service"
+          "service",
+          "busway"
         ]
       ],
       "layout": {
