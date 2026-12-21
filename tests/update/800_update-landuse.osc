@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osmChange version="0.6" generator="Manual" timestamp="2020-01-02T00:00:00Z">
+  <!--
+      Test 800: Landuse
+        Create railway landuse
+        Change landfill to quarry
+        Delete prison
+  -->
+  <create>
+    <node id="800021" version="1" timestamp="2020-01-02T00:00:00Z" lat="33.15" lon="-79.15" />
+    <node id="800022" version="1" timestamp="2020-01-02T00:00:00Z" lat="33.15" lon="-79.16" />
+    <node id="800023" version="1" timestamp="2020-01-02T00:00:00Z" lat="33.16" lon="-79.16" />
+    <node id="800024" version="1" timestamp="2020-01-02T00:00:00Z" lat="33.16" lon="-79.15" />
+    <way id="8002" version="1" timestamp="2020-01-02T00:00:00Z">
+      <nd ref="800021" />
+      <nd ref="800022" />
+      <nd ref="800023" />
+      <nd ref="800024" />
+      <nd ref="800021" />
+      <tag k="landuse" v="railway" />
+    </way>
+  </create>
+  <modify>
+    <way id="8001" version="2" timestamp="2020-01-02T00:00:00Z">
+      <nd ref="800011" />
+      <nd ref="800012" />
+      <nd ref="800013" />
+      <nd ref="800014" />
+      <nd ref="800011" />
+      <tag k="landuse" v="quarry" />
+    </way>
+  </modify>
+  <delete>
+    <way id="8000" version="2" timestamp="2020-01-02T00:00:00Z" />
+  </delete>
+</osmChange>

@@ -31,7 +31,7 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(200, 'update', 'osm_aerodrome_label_point failed to update attributes');
   END IF;
 
- -- Test 300: Verify landuse modified
+ -- Test 300: Verify landcover modified
   SELECT COUNT(*) INTO cnt FROM osm_landcover_polygon WHERE mapping_key='natural' AND subclass='scrub';
   IF cnt <> 1 THEN
     INSERT INTO omt_test_failures VALUES(300, 'update', 'osm_landcover_polygon natural=scrub expected 1, got ' || cnt);
@@ -77,7 +77,7 @@ BEGIN
     WHERE highway = 'primary'
       AND expressway = TRUE;
   IF cnt < 1 THEN
-    INSERT INTO omt_test_failures VALUES(500, 'import', 'osm_transportation_linestring z9 update expressway expected >=1, got ' || cnt);
+    INSERT INTO omt_test_failures VALUES(500, 'update', 'osm_transportation_linestring z9 update expressway expected >=1, got ' || cnt);
   END IF;
 
   -- Verify tags changed
@@ -148,6 +148,53 @@ BEGIN
   SELECT COUNT(*) INTO cnt FROM osm_all_buildings WHERE hide_3d AND height = 32;
   IF cnt <> 1 THEN
     INSERT INTO omt_test_failures VALUES(700, 'update', 'osm_all_buildings hide_3d for a building covered by parts expected 1, got ' || cnt);
+  END IF;
+
+  -- Test 800: Verify landuse created, modified and deleted.
+  -- The import test above already asserted that the prison and landfill objects exist,
+  -- so the "expected 0" checks below cannot pass just because the data was never there.
+  -- Note: deleting the prison way also removes its POI; that side effect is not asserted here.
+
+  -- Created way 8002: landuse=railway
+  SELECT COUNT(*) INTO cnt FROM osm_landuse_polygon WHERE landuse = 'railway';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'update', 'osm_landuse_polygon landuse=railway expected 1, got ' || cnt);
+  END IF;
+
+  -- Modified way 8001: landfill -> quarry
+  SELECT COUNT(*) INTO cnt FROM osm_landuse_polygon WHERE landuse = 'quarry';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'update', 'osm_landuse_polygon landuse=quarry expected 1, got ' || cnt);
+  END IF;
+  SELECT COUNT(*) INTO cnt FROM osm_landuse_polygon WHERE landuse = 'landfill';
+  IF cnt <> 0 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'update', 'osm_landuse_polygon landuse=landfill expected 0, got ' || cnt);
+  END IF;
+
+  -- Deleted way 8000: amenity=prison
+  SELECT COUNT(*) INTO cnt FROM osm_landuse_polygon WHERE amenity = 'prison';
+  IF cnt <> 0 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'update', 'osm_landuse_polygon amenity=prison expected 0, got ' || cnt);
+  END IF;
+
+  -- Final layer output at z14, where layer_landuse reads osm_landuse_polygon directly
+  SELECT COUNT(*) INTO cnt
+  FROM layer_landuse(ST_Transform(ST_MakeEnvelope(-79.3, 32.9, -78.9, 33.2, 4326), 3857), 14)
+  WHERE class = 'railway';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'update', 'layer_landuse railway expected 1, got ' || cnt);
+  END IF;
+  SELECT COUNT(*) INTO cnt
+  FROM layer_landuse(ST_Transform(ST_MakeEnvelope(-79.3, 32.9, -78.9, 33.2, 4326), 3857), 14)
+  WHERE class = 'quarry';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'update', 'layer_landuse quarry expected 1, got ' || cnt);
+  END IF;
+  SELECT COUNT(*) INTO cnt
+  FROM layer_landuse(ST_Transform(ST_MakeEnvelope(-79.3, 32.9, -78.9, 33.2, 4326), 3857), 14)
+  WHERE class IN ('landfill', 'prison');
+  IF cnt <> 0 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'update', 'layer_landuse stale landfill/prison expected 0, got ' || cnt);
   END IF;
 
 END;
