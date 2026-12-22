@@ -2,24 +2,17 @@
 <osmChange version="0.6" generator="Manual" timestamp="2020-01-02T00:00:00Z">
   <!--
       Test 800: Landuse
-        Create railway landuse
-        Change landfill to quarry
         Delete prison
+        Change landfill to quarry
+        Create railway landuse (reusing the former prison nodes)
+
+      osmconvert requires the objects of a file to be ordered by type and id
+      (nodes, ways, relations), regardless of the osmChange section. The
+      sections are therefore ordered delete, modify, create.
   -->
-  <create>
-    <node id="800021" version="1" timestamp="2020-01-02T00:00:00Z" lat="33.15" lon="-79.15" />
-    <node id="800022" version="1" timestamp="2020-01-02T00:00:00Z" lat="33.15" lon="-79.16" />
-    <node id="800023" version="1" timestamp="2020-01-02T00:00:00Z" lat="33.16" lon="-79.16" />
-    <node id="800024" version="1" timestamp="2020-01-02T00:00:00Z" lat="33.16" lon="-79.15" />
-    <way id="8002" version="1" timestamp="2020-01-02T00:00:00Z">
-      <nd ref="800021" />
-      <nd ref="800022" />
-      <nd ref="800023" />
-      <nd ref="800024" />
-      <nd ref="800021" />
-      <tag k="landuse" v="railway" />
-    </way>
-  </create>
+  <delete>
+    <way id="8000" version="2" timestamp="2020-01-02T00:00:00Z" />
+  </delete>
   <modify>
     <way id="8001" version="2" timestamp="2020-01-02T00:00:00Z">
       <nd ref="800011" />
@@ -30,7 +23,14 @@
       <tag k="landuse" v="quarry" />
     </way>
   </modify>
-  <delete>
-    <way id="8000" version="2" timestamp="2020-01-02T00:00:00Z" />
-  </delete>
+  <create>
+    <way id="8002" version="1" timestamp="2020-01-02T00:00:00Z">
+      <nd ref="800001" />
+      <nd ref="800002" />
+      <nd ref="800003" />
+      <nd ref="800004" />
+      <nd ref="800001" />
+      <tag k="landuse" v="railway" />
+    </way>
+  </create>
 </osmChange>
