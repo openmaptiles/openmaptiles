@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osmChange version="0.6" generator="Manual" timestamp="2020-01-02T00:00:00Z">
+  <!--
+      Test 900: Mountain passes
+        Turn the east-west road over a pass into a north-south road
+  -->
+  <modify>
+    <node id="900001" visible="true" timestamp="2020-01-02T00:00:00Z" version="2" lat="39.99" lon="-70.00" />
+    <node id="900003" visible="true" timestamp="2020-01-02T00:00:00Z" version="2" lat="40.01" lon="-70.00" />
+    <way id="9000" version="2" timestamp="2020-01-02T00:00:00Z" visible="true">
+      <nd ref="900001" />
+      <nd ref="900002" />
+      <nd ref="900003" />
+      <tag k="highway" v="primary"/>
+    </way>
+  </modify>
+</osmChange>

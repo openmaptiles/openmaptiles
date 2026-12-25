@@ -150,6 +150,13 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(700, 'update', 'osm_all_buildings hide_3d for a building covered by parts expected 1, got ' || cnt);
   END IF;
 
+  -- Test 900
+  SELECT COUNT(*) INTO cnt FROM layer_mountain_peak(ST_Transform(ST_MakeEnvelope(-71, 39, -69, 41, 4326), 3857), 14, 1)
+    WHERE name = 'East-west pass' AND direction = 0;
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(900, 'update', 'mountain_peak direction of a pass after its highway changed expected 1, got ' || cnt);
+  END IF;
+
 END;
 
 $$;

@@ -338,6 +338,49 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(700, 'import', 'osm_all_buildings hide_3d for a building covered by parts expected 1, got ' || cnt);
   END IF;
 
+  -- Test 900
+  SELECT COUNT(*) INTO cnt FROM layer_mountain_peak(ST_Transform(ST_MakeEnvelope(-71, 39, -69, 41, 4326), 3857), 14, 1)
+    WHERE class = 'mountain_pass';
+  IF cnt <> 4 THEN
+    INSERT INTO omt_test_failures VALUES(900, 'import', 'mountain_peak mountain_pass expected 4, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM layer_mountain_peak(ST_Transform(ST_MakeEnvelope(-71, 39, -69, 41, 4326), 3857), 14, 1)
+    WHERE class = 'saddle';
+  IF cnt <> 2 THEN
+    INSERT INTO omt_test_failures VALUES(900, 'import', 'mountain_peak saddle expected 2, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM layer_mountain_peak(ST_Transform(ST_MakeEnvelope(-71, 39, -69, 41, 4326), 3857), 14, 1)
+    WHERE name = 'East-west pass' AND direction = 90;
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(900, 'import', 'mountain_peak direction of a pass on a highway expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM layer_mountain_peak(ST_Transform(ST_MakeEnvelope(-71, 39, -69, 41, 4326), 3857), 14, 1)
+    WHERE name = 'North-south saddle' AND direction = 0;
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(900, 'import', 'mountain_peak direction of a saddle that is a pass expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM layer_mountain_peak(ST_Transform(ST_MakeEnvelope(-71, 39, -69, 41, 4326), 3857), 14, 1)
+    WHERE name = 'Railway pass' AND direction = 90;
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(900, 'import', 'mountain_peak direction of a pass at the end of a railway expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM layer_mountain_peak(ST_Transform(ST_MakeEnvelope(-71, 39, -69, 41, 4326), 3857), 14, 1)
+    WHERE name = 'Pass at a crossing' AND direction = 90;
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(900, 'import', 'mountain_peak direction of a pass on the more important highway expected 1, got ' || cnt);
+  END IF;
+
+  SELECT COUNT(*) INTO cnt FROM layer_mountain_peak(ST_Transform(ST_MakeEnvelope(-71, 39, -69, 41, 4326), 3857), 14, 1)
+    WHERE name IN ('Pass without a way', 'Saddle without a pass') AND direction IS NULL;
+  IF cnt <> 2 THEN
+    INSERT INTO omt_test_failures VALUES(900, 'import', 'mountain_peak without a direction expected 2, got ' || cnt);
+  END IF;
+
 END;
 
 $$
