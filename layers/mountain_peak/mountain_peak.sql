@@ -18,6 +18,34 @@ FROM osm_peak_point pp
 
 
 
+-- Direction of the most important highway or railway through a mountain pass,
+-- in degrees clockwise from north (0-179). It is measured between the points
+-- 20 (projected) meters before and after the pass, to even out short segments.
+CREATE OR REPLACE FUNCTION mountain_pass_direction(pass geometry) RETURNS int AS
+$$
+SELECT round(degrees(ST_Azimuth(
+               ST_LineInterpolatePoint(geometry, GREATEST(position - 20 / length, 0)),
+               ST_LineInterpolatePoint(geometry, LEAST(position + 20 / length, 1))
+           )))::int % 180
+FROM (
+         SELECT osm_id, geometry, z_order,
+                ST_Length(geometry) AS length,
+                ST_LineLocatePoint(geometry, pass) AS position
+         FROM (
+                  -- etldoc: osm_highway_linestring -> layer_mountain_peak:z7_
+                  SELECT osm_id, geometry, z_order FROM osm_highway_linestring
+                  UNION ALL
+                  -- etldoc: osm_railway_linestring -> layer_mountain_peak:z7_
+                  SELECT osm_id, geometry, z_order FROM osm_railway_linestring
+              ) AS ways
+         WHERE ST_DWithin(geometry, pass, 0.1)
+     ) AS crossing_ways
+ORDER BY z_order DESC, osm_id
+LIMIT 1;
+$$ LANGUAGE SQL STABLE
+                STRICT
+                PARALLEL SAFE;
+
 -- etldoc: layer_mountain_peak[shape=record fillcolor=lightpink,
 -- etldoc:     style="rounded,filled", label="layer_mountain_peak | <z7_> z7+ | <z13_> z13+" ] ;
 
@@ -36,6 +64,7 @@ CREATE OR REPLACE FUNCTION layer_mountain_peak(bbox geometry,
                 ele             int,
                 ele_ft          int,
                 customary_ft    int,
+                direction       int,
                 "rank"          int
             )
 AS
@@ -47,11 +76,15 @@ SELECT
     name,
     name_en,
     name_de,
-    tags->'natural' AS class,
+    CASE
+        WHEN tags->'natural' IN ('peak', 'volcano', 'saddle') THEN tags->'natural'
+        ELSE 'mountain_pass'
+    END AS class,
     tags,
     ele::int,
     ele_ft::int,
     customary_ft,
+    CASE WHEN tags->'mountain_pass' = 'yes' THEN mountain_pass_direction(geometry) END AS direction,
     rank::int
 FROM (
          SELECT osm_id,
@@ -95,6 +128,7 @@ SELECT
     NULL AS ele,
     NULL AS ele_ft,
     NULL AS customary_ft,
+    NULL AS direction,
     rank::int
 FROM (
          SELECT osm_id,

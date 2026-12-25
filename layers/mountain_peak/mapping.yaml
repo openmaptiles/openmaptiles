@@ -30,6 +30,8 @@ tables:
       - peak
       - volcano
       - saddle
+      mountain_pass:
+      - 'yes'
 
   # etldoc: imposm3 -> osm_mountain_linestring
   mountain_linestring:

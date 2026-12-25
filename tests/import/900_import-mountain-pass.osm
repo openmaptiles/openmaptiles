@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="Manual">
+  <node id="900001" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.0" lon="-70.01" />
+  <node id="900002" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.0" lon="-70.0">
+    <tag k="mountain_pass" v="yes"/>
+    <tag k="name" v="East-west pass"/>
+    <tag k="ele" v="1500"/>
+  </node>
+  <node id="900003" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.0" lon="-69.99" />
+  <node id="900011" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.09" lon="-70.0" />
+  <node id="900012" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.1" lon="-70.0">
+    <tag k="mountain_pass" v="yes"/>
+    <tag k="natural" v="saddle"/>
+    <tag k="name" v="North-south saddle"/>
+  </node>
+  <node id="900021" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.2" lon="-70.01" />
+  <node id="900022" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.2" lon="-70.0">
+    <tag k="mountain_pass" v="yes"/>
+    <tag k="name" v="Railway pass"/>
+  </node>
+  <node id="900032" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.3" lon="-70.0">
+    <tag k="mountain_pass" v="yes"/>
+    <tag k="name" v="Pass without a way"/>
+  </node>
+  <node id="900041" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.39" lon="-70.0" />
+  <node id="900042" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.4" lon="-70.0">
+    <tag k="natural" v="saddle"/>
+    <tag k="name" v="Saddle without a pass"/>
+  </node>
+  <node id="900051" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.5" lon="-70.01" />
+  <node id="900052" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.5" lon="-70.0">
+    <tag k="mountain_pass" v="yes"/>
+    <tag k="name" v="Pass at a crossing"/>
+  </node>
+  <node id="900053" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.5" lon="-69.99" />
+  <node id="900054" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.49" lon="-70.0" />
+  <node id="900055" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="40.51" lon="-70.0" />
+  <way id="9000" version="1" timestamp="2019-01-01T00:00:00Z" visible="true">
+    <nd ref="900001" />
+    <nd ref="900002" />
+    <nd ref="900003" />
+    <tag k="highway" v="primary"/>
+  </way>
+  <way id="9001" version="1" timestamp="2019-01-01T00:00:00Z" visible="true">
+    <nd ref="900012" />
+    <nd ref="900011" />
+    <tag k="highway" v="track"/>
+  </way>
+  <way id="9002" version="1" timestamp="2019-01-01T00:00:00Z" visible="true">
+    <nd ref="900021" />
+    <nd ref="900022" />
+    <tag k="railway" v="rail"/>
+  </way>
+  <way id="9003" version="1" timestamp="2019-01-01T00:00:00Z" visible="true">
+    <nd ref="900054" />
+    <nd ref="900052" />
+    <nd ref="900055" />
+    <tag k="highway" v="path"/>
+  </way>
+  <way id="9004" version="1" timestamp="2019-01-01T00:00:00Z" visible="true">
+    <nd ref="900051" />
+    <nd ref="900052" />
+    <nd ref="900053" />
+    <tag k="highway" v="secondary"/>
+  </way>
+  <way id="9005" version="1" timestamp="2019-01-01T00:00:00Z" visible="true">
+    <nd ref="900041" />
+    <nd ref="900042" />
+    <tag k="highway" v="track"/>
+  </way>
+</osm>

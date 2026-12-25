@@ -2,9 +2,12 @@ layer:
   id: "mountain_peak"
   requires:
     tables:
+      - osm_highway_linestring
+      - osm_railway_linestring
       - ne_10m_admin_0_countries
   description: |
       [Natural peaks](http://wiki.openstreetmap.org/wiki/Tag:natural%3Dpeak)
+      and [mountain passes](http://wiki.openstreetmap.org/wiki/Key:mountain_pass)
   buffer_size: 64
   srs: +proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0.0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs +over
   fields:
@@ -18,6 +21,7 @@ layer:
       - peak
       - volcano
       - saddle
+      - mountain_pass
       - ridge
       - cliff
       - arete
@@ -29,13 +33,16 @@ layer:
       values:
       - 1
       - NULL
+    direction: |
+        Direction of the highway or railway that crosses a mountain pass (`mountain_pass=yes`, including saddles),
+        in degrees clockwise from north. Ways have no preferred direction here, so values are from 0 to 179.
     rank: Rank of the peak within one tile (starting at 1 that is the most important peak).
   datasource:
     geometry_field: geometry
     key_field: osm_id
     key_field_as_attribute: no
     srid: 900913
-    query: (SELECT osm_id, geometry, name, name_en, name_de, {name_languages}, class, ele, ele_ft, customary_ft, rank FROM layer_mountain_peak(!bbox!, z(!scale_denominator!), !pixel_width!)) AS t
+    query: (SELECT osm_id, geometry, name, name_en, name_de, {name_languages}, class, ele, ele_ft, customary_ft, direction, rank FROM layer_mountain_peak(!bbox!, z(!scale_denominator!), !pixel_width!)) AS t
 schema:
   - ./update_peak_point.sql
   - ./update_mountain_linestring.sql
