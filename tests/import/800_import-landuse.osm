@@ -8,6 +8,10 @@
   <node id="800012" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.11" lon="-79.10" />
   <node id="800013" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.11" lon="-79.11" />
   <node id="800014" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.10" lon="-79.11" />
+  <node id="800021" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.15" lon="-79.20" />
+  <node id="800022" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.16" lon="-79.20" />
+  <node id="800023" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.16" lon="-79.21" />
+  <node id="800024" visible="true" timestamp="2019-01-01T00:00:00Z" version="1" lat="33.15" lon="-79.21" />
   <way id="8000" timestamp="2019-01-01T00:00:00Z" version="1" visible="true">
     <nd ref="800001" />
     <nd ref="800002" />
@@ -24,5 +28,13 @@
     <nd ref="800014" />
     <nd ref="800011" />
     <tag k="landuse" v="landfill"/>
+  </way>
+  <way id="8002" timestamp="2019-01-01T00:00:00Z" version="1" visible="true">
+    <nd ref="800021" />
+    <nd ref="800022" />
+    <nd ref="800023" />
+    <nd ref="800024" />
+    <nd ref="800021" />
+    <tag k="landuse" v="construction"/>
   </way>
 </osm>

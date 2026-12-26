@@ -91,11 +91,16 @@ BEGIN
     INSERT INTO omt_test_failures VALUES(800, 'import', 'osm_landuse_polygon landuse=landfill expected 1, got ' || cnt);
   END IF;
 
+  SELECT COUNT(*) INTO cnt FROM osm_landuse_polygon WHERE landuse='construction';
+  IF cnt <> 1 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'import', 'osm_landuse_polygon landuse=construction expected 1, got ' || cnt);
+  END IF;
+
   SELECT COUNT(*) INTO cnt
     FROM layer_landuse(ST_Transform(ST_MakeEnvelope(-79.3, 32.9, -78.9, 33.2, 4326), 3857), 14)
-    WHERE class IN ('prison', 'landfill');
-  IF cnt <> 2 THEN
-    INSERT INTO omt_test_failures VALUES(800, 'import', 'layer_landuse z14 prison and landfill expected 2, got ' || cnt);
+    WHERE class IN ('prison', 'landfill', 'construction');
+  IF cnt <> 3 THEN
+    INSERT INTO omt_test_failures VALUES(800, 'import', 'layer_landuse z14 prison, landfill and construction expected 3, got ' || cnt);
   END IF;
 
   -- Test 400

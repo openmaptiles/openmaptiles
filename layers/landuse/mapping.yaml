@@ -82,6 +82,7 @@ tables:
       - military
       - quarry
       - landfill
+      - construction
       # zoning
       - residential
       - commercial
