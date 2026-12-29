@@ -65,8 +65,8 @@ tileset:
     - ja # Japanese
     - ja_kana # Japanese Kana form
     - ja_rm # romanization of Japanese, Latin
-    - ja-Latn # romanisation of Japanese, Latin since 2018
     - ja-Hira # Japanese Hiragana form
+    - ja-Latn # romanisation of Japanese, Latin since 2018
     - ka # Georgian
     - kk # Kazakh
     - kn # Kannada
@@ -77,15 +77,16 @@ tileset:
     - lb # Luxembourgish, Latin
     - lt # Lithuanian, Latin
     - lv # Latvian, Latin
+    - mi # Māori
     - mk # Macedonian
-    - mt # Maltese, Latin
     - ml # Malayalam
+    - mt # Maltese, Latin
     - nl # Dutch, Latin
     - "no" # Norwegian, Latin
     - oc # Occitan (post 1500), Latin
     - pa # Punjabi
-    - pnb # Western Punjabi
     - pl # Polish, Latin
+    - pnb # Western Punjabi
     - pt # Portuguese, Latin
     - rm # Romansh, Latin
     - ro # Romania, Latin
@@ -106,8 +107,8 @@ tileset:
     - ur # Urdu
     - vi # Vietnamese, Latin
     - zh # Chinese
-    - zh-Hant # Traditional Chinese
     - zh-Hans # Simplified Chinese
+    - zh-Hant # Traditional Chinese
   defaults:
     srs: +proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0.0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs +over
     datasource:
